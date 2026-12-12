@@ -8,15 +8,14 @@ app.listen(PORT, '0.0.0.0', () => console.log(`Web listening on ${PORT}`));
 const { Client, GatewayIntentBits } = require('discord.js');
 const { joinVoiceChannel } = require('@discordjs/voice');
 
-const DISCORD_TOKEN = 'MTU4MTQwNjEzNTgzMzk4NTA2Ng.GAsIy_.kzZiQ1orn8gGZzDsEYylMHv8CIJ4X1RIASOScQ';
-
+const DISCORD_TOKEN = 'MTU4MTQwNjEzNTgzMzk4NTA2Ng.Gjmq1y.GrI4uiLyw-uwf1KwSed_Ue9aX1xYCo2Xv_0KJ8';
 const VOICE_CHANNEL_ID = '1581205731242279072';
 
 const client = new Client({
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates]
 });
 
-client.once('ready', async () => {
+client.once('clientReady', async () => {
   console.log(`Online: ${client.user.tag}`);
   try {
     const channel = await client.channels.fetch(VOICE_CHANNEL_ID);
